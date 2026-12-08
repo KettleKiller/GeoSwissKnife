@@ -1,38 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#f5f7f6">
+    <title>GeoSwissKnife | Herramientas geoespaciales</title>
     <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
-<div id="app">
-    <div class="container">
-        <h1>Welcome to the App</h1>
-        <p>This is a sample application.</p>
-    </div>
-    <div class="tools-grid">
-        <div class="tool-card">
-            <div class="tool_image"><img src="assets/icons/tools/Area.jpeg" alt="Tool 1"></div>
-            <div class="tool_name">Tool 1</div>
-        </div>
-        <div class="tool-card">
-            <div class="tool_image">image</div>
-            <div class="tool_name">Tool 1</div>
-        </div>
-        <div class="tool-card">
-            <div class="tool_image">image</div>
-            <div class="tool_name">Tool 1</div>
-        </div>
-        <div class="tool-card">
-            <div class="tool_image">image</div>
-            <div class="tool_name">Tool 1</div>
-        </div>
-    </div>
-    <div class="footer">
-        <p>&copy; 2026 GeoSwissKnife</p>
-    </div>
-</div>
+    <main class="app-shell">
+        <header class="page-header">
+            <a class="brand" href="index.html" aria-label="GeoSwissKnife, inicio">
+                <span>GeoSwissKnife</span>
+            </a>
+            <div class="intro">
+                <p class="eyebrow">TU ESPACIO DE TRABAJO</p>
+                <h1>Herramientas geoespaciales</h1>
+                <p class="intro-copy">Elegí una aplicación para empezar.</p>
+            </div>
+        </header>
+
+        <section class="apps-section" aria-labelledby="apps-title">
+            <div class="section-heading">
+                <h2 id="apps-title">Aplicaciones</h2>
+                <div class="project-selector">
+                    <label for="app-filter">Proyecto:</label>
+                    <select id="app-filter" class="app-filter" aria-label="Filtrar aplicaciones por categoría">
+                        <option value="all">Todas</option>
+                        <option value="area">Medir área</option>
+                        <option value="coordenadas">Coordenadas UTM</option>
+                        <option value="altitud">Consultar altitud</option>
+                        <option value="kmz">Convertir KMZ a UTM</option>
+                    </select>
+                    <span class="add-project" aria-hidden="true">+</span>
+                </div>
+            </div>
+            <div class="apps-grid">
+                <a class="app-card" href="./area.html">
+                    <div class="app-image">
+                        <img src="assets/icons/tools/Area.jpeg" alt="Vista aérea con un terreno delimitado para medir su área">
+                    </div>
+                    <h3>Medir área</h3>
+                </a>
+                <a class="app-card" href="./coordenadas.html">
+                    <div class="app-image">
+                        <img src="assets/icons/tools/Coordenadas.svg" alt="Puntos de coordenadas sobre una cuadrícula topográfica">
+                    </div>
+                    <h3>Coordenadas UTM</h3>
+                </a>
+                <a class="app-card" href="./altitud.html">
+                    <div class="app-image">
+                        <img src="assets/icons/tools/Altitud.svg" alt="Perfil de elevación de un terreno">
+                    </div>
+                    <h3>Consultar altitud</h3>
+                </a>
+                <a class="app-card" href="./kmz.html">
+                    <div class="app-image">
+                        <img src="assets/icons/tools/KMZ.svg" alt="Archivo geográfico convertido a coordenadas UTM">
+                    </div>
+                    <h3>Convertir KMZ a UTM</h3>
+                </a>
+            </div>
+        </section>
+
+        <footer class="page-footer">
+            <span>GeoSwissKnife</span>
+            <span>&copy; 2026</span>
+        </footer>
+    </main>
+
+
+
+<script type="module" src="./scripts/app.js"></script>
 </body>
 </html>
