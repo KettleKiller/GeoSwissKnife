@@ -25,15 +25,11 @@
             <div class="section-heading">
                 <h2 id="apps-title">Aplicaciones</h2>
                 <div class="project-selector">
-                    <label for="app-filter">Proyecto:</label>
-                    <select id="app-filter" class="app-filter" aria-label="Filtrar aplicaciones por categoría">
-                        <option value="all">Todas</option>
-                        <option value="area">Medir área</option>
-                        <option value="coordenadas">Coordenadas UTM</option>
-                        <option value="altitud">Consultar altitud</option>
-                        <option value="kmz">Convertir KMZ a UTM</option>
+                    <label for="project-filter">Proyecto:</label>
+                    <select id="project-filter" class="app-filter" aria-label="Seleccionar proyecto">
+                        <option value="">Sin proyecto</option>
                     </select>
-                    <span class="add-project" aria-hidden="true">+</span>
+                    <button id="add-project" class="add-project" type="button" aria-label="Crear proyecto" title="Crear proyecto">+</button>
                 </div>
             </div>
             <div class="apps-grid">

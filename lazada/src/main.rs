@@ -1,14 +1,3 @@
-fn main() {
-    let cuadrado = vec![
-        [0.0, 0.0, 0.0],
-        [4.0, 0.0, 0.0],
-        [4.0, 4.0, 0.0],
-        [0.0, 4.0, 0.0],
-    ];
-
-    let area = lazada(&cuadrado, false);
-    println!("El area plana es: {}", area);
-}
 fn corregir_coordenadas_utm(x_media:f64,z_media:f64) ->f64{
     const R: f64 = 6_371_000.0; // el radio promedio de la tierra.
     const K0:f64 = 0.9996; // Factor de escala en el meridiano central UTM

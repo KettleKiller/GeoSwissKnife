@@ -51,3 +51,58 @@ function transactionAsPromise(transaction) {
     };
   });
 }
+
+export async function listProjects() {
+  const db = await openDatabase();
+  const transaction = db.transaction("projects", "readonly");
+  const request = transaction.objectStore("projects").getAll();
+  const projects = await requestAsPromise(request);
+  await transactionAsPromise(transaction);
+  db.close();
+  return projects.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export async function createProject(name) {
+  const db = await openDatabase();
+  const project = {
+    id: crypto.randomUUID(),
+    name,
+    createdAt: new Date().toISOString()
+  };
+  const transaction = db.transaction("projects", "readwrite");
+  const request = transaction.objectStore("projects").add(project);
+  await requestAsPromise(request);
+  await transactionAsPromise(transaction);
+  db.close();
+  return project;
+}
+
+export async function deleteProject(projectId) {
+  const db = await openDatabase();
+  const transaction = db.transaction(["projects", "operations", "files"], "readwrite");
+
+  const deleteStoreRecords = (storeName, indexName) => {
+    const store = transaction.objectStore(storeName);
+    if (!indexName) {
+      return store.delete(projectId);
+    }
+
+    const index = store.index(indexName);
+    const cursorRequest = index.openKeyCursor(projectId);
+
+    cursorRequest.onsuccess = () => {
+      const cursor = cursorRequest.result;
+      if (cursor) {
+        store.delete(cursor.primaryKey);
+        cursor.continue();
+      }
+    };
+  };
+
+  transaction.objectStore("projects").delete(projectId);
+  deleteStoreRecords("operations", "byProjectId");
+  deleteStoreRecords("files", "byProjectId");
+
+  await transactionAsPromise(transaction);
+  db.close();
+}
